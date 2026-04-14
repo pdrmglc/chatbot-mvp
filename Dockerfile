@@ -7,6 +7,7 @@ RUN pip install --no-cache-dir -r backend/requirements.txt
 
 COPY backend/app ./backend/app
 COPY prompts ./prompts
+COPY knowledge ./knowledge
 COPY frontend ./frontend
 
 ENV PYTHONPATH=/app/backend

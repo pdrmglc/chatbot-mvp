@@ -7,9 +7,22 @@ const thread = document.getElementById("thread");
 const form = document.getElementById("form");
 const input = document.getElementById("input");
 const sendBtn = document.getElementById("send");
+const chipsEl = document.getElementById("suggested-chips");
+const btnMarkStep3 = document.getElementById("btn-mark-step3");
 
 /** Histórico enviado ao backend (formato da API) */
 const messages = [];
+
+/** Quantas respostas do assistente concluídas com sucesso (para o funil) */
+let completedAssistantRounds = 0;
+
+const SUGGESTED = [
+  "Quanto custa o Programa Orbita 90?",
+  "Quem pode participar? Há requisitos mínimos?",
+  "Como funciona o acompanhamento entre sessões?",
+  "Qual é a política de cancelamento e garantia?",
+  "Como agendo a conversa de alinhamento?",
+];
 
 function mdToSafeHtml(md) {
   const raw = marked.parse(md);
@@ -24,7 +37,17 @@ function appendUserBubble(text) {
   thread.scrollTop = thread.scrollHeight;
 }
 
-/** Mensagem estática do assistente (ex.: boas-vindas), sem Markdown */
+function appendAssistantMarkdown(md, className = "") {
+  const div = document.createElement("div");
+  div.className = `msg assistant${className ? ` ${className}` : ""}`;
+  const inner = document.createElement("div");
+  inner.className = "md-body";
+  inner.innerHTML = mdToSafeHtml(md);
+  div.appendChild(inner);
+  thread.appendChild(div);
+  thread.scrollTop = thread.scrollHeight;
+}
+
 function appendAssistantPlain(text, className = "") {
   const div = document.createElement("div");
   div.className = `msg assistant${className ? ` ${className}` : ""}`;
@@ -87,6 +110,22 @@ function createAssistantStreamBubble() {
       wrap.textContent = msg;
     },
   };
+}
+
+function updateFunnelSteps() {
+  const stepEls = document.querySelectorAll("#funnel-steps .step");
+  stepEls.forEach((el) => el.classList.remove("step--active", "step--done"));
+
+  if (completedAssistantRounds === 0) {
+    document.querySelector('[data-step-id="1"]')?.classList.add("step--active");
+  } else if (completedAssistantRounds === 1) {
+    document.querySelector('[data-step-id="1"]')?.classList.add("step--done");
+    document.querySelector('[data-step-id="2"]')?.classList.add("step--active");
+  } else {
+    document.querySelector('[data-step-id="1"]')?.classList.add("step--done");
+    document.querySelector('[data-step-id="2"]')?.classList.add("step--done");
+    document.querySelector('[data-step-id="3"]')?.classList.add("step--active");
+  }
 }
 
 async function readNdjsonStream(response, onDelta, onDone, onError) {
@@ -184,12 +223,31 @@ async function postChat() {
 
     const reply = streamBubble.finish();
     messages.push({ role: "assistant", content: reply });
+
+    completedAssistantRounds += 1;
+    updateFunnelSteps();
   } catch (e) {
     streamBubble.setError(String(e.message || e));
   } finally {
     sendBtn.disabled = false;
     input.focus();
   }
+}
+
+function renderSuggestedChips() {
+  chipsEl.innerHTML = "";
+  SUGGESTED.forEach((label) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = label;
+    b.addEventListener("click", () => {
+      input.value = label;
+      input.focus();
+      postChat();
+    });
+    chipsEl.appendChild(b);
+  });
 }
 
 form.addEventListener("submit", (e) => {
@@ -204,13 +262,24 @@ input.addEventListener("keydown", (e) => {
   }
 });
 
+btnMarkStep3?.addEventListener("click", () => {
+  completedAssistantRounds = Math.max(completedAssistantRounds, 2);
+  updateFunnelSteps();
+  document.getElementById("proximo")?.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+renderSuggestedChips();
+updateFunnelSteps();
+
 fetch("/api/health")
   .then((r) => r.json())
   .then(() => {
-    appendAssistantPlain(
-      "Conectado ao backend. Com OPENAI_API_KEY no ambiente usa-se a API OpenAI; o prompt do sistema está em prompts/system.md. As respostas usam Markdown."
+    appendAssistantMarkdown(
+      "Olá! Sou o assistente da **Orbita Mentoria**.\n\n" +
+        "Posso ajudar com dúvidas sobre o **Programa Orbita 90** — duração, o que está incluído, investimento, público e próximos passos.\n\n" +
+        "Use as sugestões acima ou escreva sua pergunta."
     );
   })
   .catch(() => {
-    appendAssistantPlain("Não foi possível contatar /api/health.", "error");
+    appendAssistantPlain("Não foi possível contatar o servidor. Verifique se o backend está em execução.", "error");
   });

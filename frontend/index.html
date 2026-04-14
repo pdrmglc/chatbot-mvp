@@ -3,26 +3,136 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Chat MVP</title>
+    <meta
+      name="description"
+      content="Orbita Mentoria — Programa Orbita 90. Tire dúvidas sobre mentoria de carreira online."
+    />
+    <title>Orbita Mentoria — Programa Orbita 90</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div class="shell">
-      <header class="header">
-        <h1>Chat MVP</h1>
-        <p class="muted">Backend FastAPI — troque o provedor em <code>app/deps.py</code></p>
+    <div class="page">
+      <header class="topbar">
+        <a href="#" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-name">Orbita Mentoria</span>
+            <span class="brand-tag">Carreira com clareza</span>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Principal">
+          <a href="#programa">Programa</a>
+          <a href="#chat-section">Tirar dúvidas</a>
+          <a href="#proximo">Próximo passo</a>
+        </nav>
       </header>
-      <main id="thread" class="thread" aria-live="polite"></main>
-      <form id="form" class="composer">
-        <label class="sr-only" for="input">Mensagem</label>
-        <textarea
-          id="input"
-          rows="2"
-          placeholder="Digite e pressione Enter (Shift+Enter para nova linha)"
-          autocomplete="off"
-        ></textarea>
-        <button type="submit" id="send">Enviar</button>
-      </form>
+
+      <section class="hero" id="programa">
+        <div class="hero-inner">
+          <p class="hero-eyebrow">Mentoria de carreira · 100% online</p>
+          <h1 class="hero-title">
+            Um passo de cada vez até a sua próxima conquista profissional
+          </h1>
+          <p class="hero-lead">
+            O <strong>Programa Orbita 90</strong> combina sessões individuais, plano de ação e
+            acompanhamento próximo — para quem quer sair do impasse com método (e sem
+            promessas vazias).
+          </p>
+        </div>
+      </section>
+
+      <div class="layout" id="chat-section">
+        <aside class="funnel" aria-label="Passo a passo">
+          <h2 class="funnel-heading">Seu caminho aqui</h2>
+          <ol class="steps" id="funnel-steps">
+            <li class="step step--active" data-step-id="1">
+              <span class="step-num">1</span>
+              <span class="step-body">
+                <strong>Conheça</strong>
+                <span class="step-desc">Entenda o formato e o que está incluído</span>
+              </span>
+            </li>
+            <li class="step" data-step-id="2">
+              <span class="step-num">2</span>
+              <span class="step-body">
+                <strong>Pergunte</strong>
+                <span class="step-desc">Use o assistente para dúvidas sobre o programa</span>
+              </span>
+            </li>
+            <li class="step" data-step-id="3">
+              <span class="step-num">3</span>
+              <span class="step-body">
+                <strong>Avance</strong>
+                <span class="step-desc">Agende uma conversa de alinhamento (20 min)</span>
+              </span>
+            </li>
+          </ol>
+
+          <div class="info-card">
+            <h3 class="info-card-title">O que você leva</h3>
+            <ul class="info-list">
+              <li>12 semanas · 8 sessões ao vivo</li>
+              <li>Plano de ação e revisão de CV/LinkedIn</li>
+              <li>Suporte assíncrono entre sessões</li>
+            </ul>
+          </div>
+
+          <div class="info-card info-card--accent" id="proximo">
+            <h3 class="info-card-title">Próximo passo</h3>
+            <p class="info-card-text">
+              Conversa de alinhamento sem custo — ideal para ver se faz sentido para você.
+            </p>
+            <a
+              class="btn btn--primary"
+              href="mailto:contato@orbitamentoria.demo?subject=Orbita%2090%20%E2%80%94%20conversa%20de%20alinhamento"
+            >
+              Agendar por e-mail
+            </a>
+            <button type="button" class="btn btn--ghost" id="btn-mark-step3">
+              Já quero avançar — marcar etapa 3
+            </button>
+          </div>
+        </aside>
+
+        <section class="chat-panel" aria-labelledby="chat-heading">
+          <div class="chat-panel-head">
+            <h2 id="chat-heading" class="chat-panel-title">Assistente Orbita</h2>
+            <p class="chat-panel-sub">
+              Respostas com base no nosso programa (conteúdo interno + regras de escopo). Demo
+              fictícia.
+            </p>
+          </div>
+
+          <p class="chips-label">Perguntas frequentes — clique para enviar</p>
+          <div class="chips" id="suggested-chips" role="group" aria-label="Sugestões"></div>
+
+          <main id="thread" class="thread" aria-live="polite"></main>
+
+          <form id="form" class="composer">
+            <label class="sr-only" for="input">Sua pergunta sobre o programa</label>
+            <textarea
+              id="input"
+              rows="2"
+              placeholder="Ex.: Quanto custa o programa? Posso parcelar?"
+              autocomplete="off"
+            ></textarea>
+            <button type="submit" id="send">Enviar</button>
+          </form>
+        </section>
+      </div>
+
+      <footer class="site-footer">
+        <p>
+          <strong>Demonstração fictícia.</strong> Orbita Mentoria, preços e contactos aqui são
+          apenas para teste de interface e fluxo — não representam uma empresa real.
+        </p>
+      </footer>
     </div>
     <script src="/app.js" type="module"></script>
   </body>

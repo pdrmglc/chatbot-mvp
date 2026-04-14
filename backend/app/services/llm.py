@@ -14,6 +14,7 @@ from openai import AsyncOpenAI
 
 from app.models.schemas import ChatMessage
 from app.prompts import get_system_prompt
+from app.rag import build_augmented_system_prompt, retrieve_context
 
 
 class LLMProvider(Protocol):
@@ -25,7 +26,8 @@ class LLMProvider(Protocol):
 
 
 def _build_api_messages(messages: list[ChatMessage]) -> list[dict[str, str]]:
-    sys_prompt = get_system_prompt()
+    base = get_system_prompt()
+    sys_prompt = build_augmented_system_prompt(messages, base)
     api_messages: list[dict[str, str]] = []
     if sys_prompt:
         api_messages.append({"role": "system", "content": sys_prompt})
@@ -75,12 +77,19 @@ class MockLLMProvider:
     ) -> AsyncIterator[str]:
         last = next((m for m in reversed(messages) if m.role == "user"), None)
         text = (last.content if last else "").strip()
+        ctx = retrieve_context(messages)
+        ctx_note = f"Contexto RAG carregado ({len(ctx)} caracteres)." if ctx.strip() else "Sem ficheiros em `knowledge/`."
         if not text:
-            full = "Envie uma mensagem para começar."
+            full = (
+                "Olá! Sou o assistente da **Orbita Mentoria** (demo). "
+                f"{ctx_note} Envie uma pergunta sobre o programa — ou defina `OPENAI_API_KEY` para respostas completas."
+            )
         else:
             full = (
-                f"[demo] Recebi: {text}\n\n"
-                "Defina OPENAI_API_KEY no ambiente para usar a API OpenAI."
+                f"[Modo demo — sem `OPENAI_API_KEY`]\n\n"
+                f"Pergunta recebida: {text}\n\n"
+                f"{ctx_note} Com a chave configurada, o modelo usa o prompt + estes trechos para responder em tom comercial.\n\n"
+                "**Próximo passo:** `export OPENAI_API_KEY=...` e reinicie o servidor."
             )
         chunk_size = 10
         for i in range(0, len(full), chunk_size):
