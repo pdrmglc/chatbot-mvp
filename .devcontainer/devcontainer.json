@@ -3,7 +3,7 @@
   "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
   "features": {},
-  "postCreateCommand": "pip install --user -r backend/requirements.txt",
+  "postCreateCommand": "pip install --user -r backend/requirements.txt && git config --global --add safe.directory \"$(pwd)\"",
   "forwardPorts": [8000],
   "portsAttributes": {
     "8000": {
@@ -18,5 +18,8 @@
       },
       "extensions": ["ms-python.python", "charliermarsh.ruff"]
     }
-  }
+  },
+"mounts": [
+  "source=${localEnv:HOME}/.ssh,target=/root/.ssh,type=bind,consistency=cached"
+]
 }
