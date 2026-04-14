@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat MVP</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="header">
+        <h1>Chat MVP</h1>
+        <p class="muted">Backend FastAPI — troque o provedor em <code>app/deps.py</code></p>
+      </header>
+      <main id="thread" class="thread" aria-live="polite"></main>
+      <form id="form" class="composer">
+        <label class="sr-only" for="input">Mensagem</label>
+        <textarea
+          id="input"
+          rows="2"
+          placeholder="Digite e pressione Enter (Shift+Enter para nova linha)"
+          autocomplete="off"
+        ></textarea>
+        <button type="submit" id="send">Enviar</button>
+      </form>
+    </div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

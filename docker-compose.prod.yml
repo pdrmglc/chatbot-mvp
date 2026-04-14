@@ -1,0 +1,9 @@
+# Uso: na pasta chatbot-mvp → docker compose -f docker-compose.prod.yml up --build
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
