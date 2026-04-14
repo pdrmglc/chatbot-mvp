@@ -85,21 +85,10 @@ body {
   font-weight: 500;
 }
 
-.nav {
-  display: flex;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.nav a {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.92rem;
-}
-
-.nav a:hover {
-  color: var(--accent);
+#programa,
+#assistente,
+#proximo {
+  scroll-margin-top: 5.5rem;
 }
 
 /* ——— Hero ——— */
@@ -301,17 +290,6 @@ body {
 
 .btn--primary:hover {
   background: var(--cta-hover);
-}
-
-.btn--ghost {
-  margin-top: 0.5rem;
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent-soft);
-}
-
-.btn--ghost:hover {
-  background: var(--accent-soft);
 }
 
 /* ——— Chat panel ——— */

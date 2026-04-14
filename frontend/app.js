@@ -8,7 +8,6 @@ const form = document.getElementById("form");
 const input = document.getElementById("input");
 const sendBtn = document.getElementById("send");
 const chipsEl = document.getElementById("suggested-chips");
-const btnMarkStep3 = document.getElementById("btn-mark-step3");
 
 /** Histórico enviado ao backend (formato da API) */
 const messages = [];
@@ -260,12 +259,6 @@ input.addEventListener("keydown", (e) => {
     e.preventDefault();
     postChat();
   }
-});
-
-btnMarkStep3?.addEventListener("click", () => {
-  completedAssistantRounds = Math.max(completedAssistantRounds, 2);
-  updateFunnelSteps();
-  document.getElementById("proximo")?.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
 renderSuggestedChips();
