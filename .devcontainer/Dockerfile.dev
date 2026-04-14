@@ -1,0 +1,28 @@
+FROM python:3.12-bookworm
+
+# Sistema
+RUN apt-get update && apt-get install -y \
+    apt-transport-https \
+    ca-certificates \
+    gnupg \
+    curl \
+    libpq-dev \
+    zip \
+    unzip \
+    software-properties-common \
+    wget \
+    git \
+    vim \
+    nano \
+    net-tools \
+    build-essential \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /code
+
+ENV PYTHONPATH=/code
+
+# Copia apenas o requirements primeiro (cache eficiente)
+COPY backend/requirements.txt /tmp/requirements.txt
+
+RUN pip install --no-cache-dir -r /tmp/requirements.txt

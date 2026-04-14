@@ -1,25 +1,26 @@
 {
   "name": "Chatbot MVP",
-  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
-  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  "features": {},
-  "postCreateCommand": "pip install --user -r backend/requirements.txt && git config --global --add safe.directory \"$(pwd)\"",
-  "forwardPorts": [8000],
-  "portsAttributes": {
-    "8000": {
-      "label": "FastAPI + frontend",
-      "onAutoForward": "notify"
-    }
+  "build": {
+    "dockerfile": "./Dockerfile.dev",
+    "context": ".."
   },
   "customizations": {
     "vscode": {
-      "settings": {
-        "python.defaultInterpreterPath": "/usr/local/bin/python"
-      },
-      "extensions": ["ms-python.python", "charliermarsh.ruff"]
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter"
+      ]
     }
   },
-"mounts": [
-  "source=${localEnv:HOME}/.ssh,target=/root/.ssh,type=bind,consistency=cached"
-]
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "FastAPI + frontend" }
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/code,type=bind,consistency=delegated",
+  "workspaceFolder": "/code",
+  "mounts": [
+    "source=${localEnv:HOME}/.ssh,target=/root/.ssh,type=bind,consistency=cached"
+  ],
+  "runArgs": ["--env-file", ".env"]
 }
